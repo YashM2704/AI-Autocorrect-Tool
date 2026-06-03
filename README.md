@@ -27,7 +27,6 @@
 ## ✨ Features
 
 - **Hybrid Spell Correction** — Rule-based + statistical correction using TextBlob
-- **Advanced NLP Preprocessing** — Tokenization, normalization, stopword removal & lemmatization with NLTK
 - **Context-Aware Intelligence** — BERT masked language modeling for semantically accurate suggestions
 - **Real-time Interactive UI** — Modern, responsive Streamlit web interface
 - **Confidence Scoring & Explainability** — Transparent feedback on every correction
@@ -40,7 +39,6 @@
 |---------------------|-----------------------------------|
 | **Core**            | Python 3.8+                       |
 | **Spell Checking**  | TextBlob                          |
-| **NLP Pipeline**    | NLTK                              |
 | **AI Model**        | BERT (Hugging Face Transformers)  |
 | **UI Framework**    | Streamlit                         |
 
@@ -66,15 +64,6 @@ source venv/bin/activate          # On Windows: venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
-
-# Download NLTK data
-python -c "
-import nltk
-nltk.download('punkt')
-nltk.download('stopwords')
-nltk.download('wordnet')
-nltk.download('averaged_perceptron_tagger')
-"
 ```
 
 ### Run the Application
@@ -94,7 +83,6 @@ AI-Autocorrect-Tool/
 ├── app.py                    # Streamlit main application
 ├── autocorrect/
 │   ├── spell_checker.py      # TextBlob spell correction
-│   ├── preprocessor.py       # NLTK preprocessing
 │   ├── bert_corrector.py     # BERT context-aware correction
 │   └── utils.py              # Utility functions
 ├── requirements.txt
@@ -165,7 +153,7 @@ The system follows a layered pipeline architecture, processing input through mul
 ## 🧠 How It Works
 
 1. **Input** — Text received from the Streamlit UI
-2. **Validation & Preprocessing** — Cleaned and tokenized using NLTK
+2. **Validation & Preprocessing** — Cleaned and tokenized
 3. **Initial Spell Check** — TextBlob detects obvious spelling mistakes
 4. **Context Analysis** — BERT evaluates corrections within full sentence context
 5. **Ranking & Scoring** — Best correction selected with confidence score
@@ -177,7 +165,6 @@ The system follows a layered pipeline architecture, processing input through mul
 
 ```txt
 textblob
-nltk
 transformers
 torch
 streamlit
